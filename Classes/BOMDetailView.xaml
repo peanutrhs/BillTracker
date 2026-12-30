@@ -1,0 +1,14 @@
+﻿<UserControl x:Class="BillTracker.Classes.BOMDetailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:BillTracker.Classes">
+    <Grid>
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <Button Content="Add Item" Margin="5"/>
+                <Button Content="Print" Margin="5"/>
+                <Button Content="Export" Margin="5"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

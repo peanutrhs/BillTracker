@@ -1,0 +1,138 @@
+﻿<r:RibbonWindow x:Class="BillTracker.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:r="clr-namespace:System.Windows.Controls.Ribbon;assembly=System.Windows.Controls.Ribbon"
+        xmlns:local="clr-namespace:BillTracker"
+        xmlns:class="clr-namespace:BillTracker.Classes"
+        xmlns:classes="clr-namespace:BillTracker.Classes"
+        Title="{Binding Title}" Name="mainWindow" FontFamily="Myanmar Text" Height="605" Width="800" WindowState="Maximized" Background="#cec4b8" Icon="/Images/PiomierLogo.ico" WindowStartupLocation="CenterScreen" Loaded="Window_Loaded">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Resources/Dictionaries/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <HierarchicalDataTemplate DataType="{x:Type class:TreeItem}" ItemsSource="{Binding Children}">
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <!-- Default state: Closed Folder -->
+                    <TextBlock Name="NodeIcon" 
+                               Text="&#128193;" 
+                               Foreground="Goldenrod"
+                               Margin="0,0,5,0" />
+
+                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <HierarchicalDataTemplate.Triggers>
+                    <!-- When the TreeViewItem expands, change to Open Folder icon -->
+                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type TreeViewItem}}, Path=IsExpanded}" Value="True">
+                        <Setter TargetName="NodeIcon" Property="Text" Value="&#128194;" />
+                    </DataTrigger>
+                    <!-- Trigger 2: Change to PAPER icon if there are NO children (leaf node) -->
+                    <!-- We use a style setter here to override the folder icon -->
+                    <DataTrigger Binding="{Binding Path=Children.Count}" Value="0">
+                        <Setter TargetName="NodeIcon" Property="Text" Value="&#x1F4C3;" />
+                        <!-- Document Icon -->
+                        <Setter TargetName="NodeIcon" Property="Foreground" Value="Gray" />
+                    </DataTrigger>
+                </HierarchicalDataTemplate.Triggers>
+            </HierarchicalDataTemplate>
+        </ResourceDictionary>
+        
+    </Window.Resources>
+    <!-- Main DockPanel replaces Grid to manage layout sections -->
+    <DockPanel Background="#cec4b8">
+        
+        <!-- The Ribbon control docked to the top of the main window -->
+        <r:Ribbon DockPanel.Dock="Top" SelectionChanged="Ribbon_SelectionChanged">
+            <!-- "Customers" becomes a RibbonTab -->
+            <r:RibbonTab Header="Customers">
+                <r:RibbonGroup Header="Customer Actions">
+                    <!-- Inner items become RibbonButtons -->
+                    <r:RibbonButton x:Name="newCustomer" Label="New" SmallImageSource="/Images/NewUser.png" 
+                                        ToolTip="Create New Customer" 
+                                        Click="newCustomer_Click"/>
+                    <r:RibbonButton x:Name="btnSearchCustomer" 
+                        Label="Search" 
+                        ToolTip="Search For Existing Customer"
+                        SmallImageSource="/Images/Search_16x.png" 
+                        Click="searchCustomer_Click" />
+                </r:RibbonGroup>
+            </r:RibbonTab>
+
+            <!-- "Bill Of Material" becomes a RibbonTab (or a button in another tab) -->
+            <r:RibbonTab Header="Projects">
+                <r:RibbonGroup Header="BOM">
+                    <r:RibbonButton Label="Bill Of Material" 
+                                        Click="BOMMenu_Click"
+                                        LargeImageSource="/Images/bolicon.png" 
+                                        ToolTip="Manage Bill of Materials" />
+                    <r:RibbonButton x:Name="newProject" Label="New" SmallImageSource="/Images/AddManifest_16x.png" 
+                        ToolTipTitle="Create New Project" 
+                        />
+                    <r:RibbonButton Label="Search" SmallImageSource="/Images/Search_16x.png" 
+                        ToolTip="Search For Existing Project"
+                        Click="openProject_Click"
+                       />
+                </r:RibbonGroup>
+            </r:RibbonTab>
+        </r:Ribbon>
+
+        <!-- A secondary container (DockPanel) for the content below the ribbon -->
+        <!-- This container takes up the remaining space because it is the last child in the main DockPanel -->
+        <DockPanel Name="mainDock" Visibility="Collapsed" LastChildFill="True">
+
+            <!-- The left navigation panel (e.g., a tree view or list of links) -->
+            <Border DockPanel.Dock="Left" Width="200" Background="#f0f0f0" BorderBrush="Gray" BorderThickness="0,0,1,0">
+                <!-- Add your navigation controls (like a TreeView or StackPanel with buttons) here -->
+                <StackPanel Margin="10" Background="Transparent">
+                    <Label Content="Navigation Menu" FontWeight="Bold"/>
+                    <Button x:Name="btnManageAddresses"
+                            Content="Manage Addresses"
+                            Click="btnManageAddresses_Click"
+                            Margin="0,5"
+                            Padding="5"
+                            Visibility="Collapsed"/>
+                </StackPanel>
+            </Border>
+            <Border DockPanel.Dock="Right" Width="200" Background="#f0f0f0" BorderBrush="Gray" BorderThickness="1,0,0,0">
+                <DockPanel Margin="10" LastChildFill="True">
+                    <Label DockPanel.Dock="Top" Content="Project Explorer" FontWeight="Bold" 
+               FontSize="16" FontFamily="Myanmar Text" HorizontalAlignment="Left"/>
+
+                    <!-- Being the last child, the TreeView stretches to fill the remaining height -->
+                    <TreeView ItemsSource="{Binding TreeRoot}" Margin="0,-2,5,0">
+                        <TreeView.ItemContainerStyle>
+                            <Style TargetType="TreeViewItem">
+                                <EventSetter Event="PreviewMouseLeftButtonUp" Handler="TreeViewItem_PreviewMouseLeftButtonUp"/>
+                            </Style>
+                        </TreeView.ItemContainerStyle>
+                    </TreeView>
+                </DockPanel>
+            </Border>
+            <!-- The bottom output/status panel, docked to the bottom -->
+            <Border DockPanel.Dock="Bottom" Height="100" Background="#f0f0f0" BorderBrush="Gray" BorderThickness="0,0,0,0" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <!-- Use a ListBox to automatically handle scrolling and display multiple messages -->
+                <DockPanel Margin="5,0,5,10" LastChildFill="True"  >
+                    <StackPanel>
+                        <Label Content="Status Messages" FontSize="14" FontWeight="Heavy" FontFamily="Myanmar Text" Height="25"/>
+                        <ListBox Name="OutputMessagesListBox" 
+                                 Background="White" 
+                                 BorderThickness="1"
+                                 Height="90"
+                                 ItemsSource="{Binding StatusMessages}" Margin="5" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                        </ListBox>
+                    </StackPanel>
+           
+                </DockPanel>
+
+            </Border>
+
+            <!-- The main content area where views/user controls will be displayed -->
+            <!-- Use a Frame or ContentControl and navigate to your "windows" inside it -->
+            <ContentControl Name="MainContentArea" Background="White" Margin="5"/>
+        </DockPanel>
+    </DockPanel>
+</r:RibbonWindow>

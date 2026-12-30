@@ -1,0 +1,13 @@
+﻿<UserControl x:Class="BillTracker.Classes.MaterialDetailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:BillTracker.Classes">
+    <StackPanel Margin="10">
+        <TextBlock Text="ITEM DETAILS" FontWeight="Bold" Margin="0,0,0,10"/>
+        <TextBlock Text="Material Type:"/>
+        <ComboBox ItemsSource="{Binding MaterialTypes}"/>
+
+        <TextBlock Text="SKU / Barcode:"/>
+        <TextBox Text="{Binding FormattedIdentifier, Mode=OneWay}"/>
+    </StackPanel>
+</UserControl>

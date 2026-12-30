@@ -1,0 +1,123 @@
+﻿<UserControl x:Class="BillTracker.Views.CustomerUserControl"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+              xmlns:c="clr-namespace:BillTracker.Converters"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="800" x:Name="Root" FontFamily="Myanmar Text">
+    <UserControl.Resources>
+        <c:MathConverter x:Key="MathConverter" />
+    </UserControl.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" MinWidth="95"/>
+            <!--Column 0-->
+            <ColumnDefinition Width="Auto" MinWidth="93.777"/>
+            <!--Column 1-->
+            <ColumnDefinition Width="Auto"/>
+            <!--Column 2-->
+            <ColumnDefinition Width="Auto"/>
+            <!--Column 3-->
+            <ColumnDefinition Width="Auto"/>
+            <!--Column 4-->
+            <ColumnDefinition Width="Auto"/>
+            <!--Column 5-->
+            <ColumnDefinition Width="Auto"/>
+            <!--Column 5-->
+            <ColumnDefinition Width="Auto" MinWidth="1.619"/>
+            <ColumnDefinition Width="254*"/>
+            <!--Column 7-->
+            <ColumnDefinition Width="51*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!--New Customer Record Label-->
+            <RowDefinition Height="Auto"/>
+            <!--First, Last, Email-->
+            <RowDefinition Height="Auto"/>
+            <!--Phone,Active,Lead Source-->
+            <RowDefinition Height="Auto"/>
+            <!--Notes -->
+            <RowDefinition Height="Auto"/>
+            <!--Primary Address Label-->
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!--Labels-->
+        <Label Grid.Row="0" Grid.Column="0" Content="{Binding ViewHeader}" HorizontalAlignment="Left" Margin="5,5,0,5" BorderBrush="Transparent" FontWeight="Bold" Grid.ColumnSpan="2" Grid.RowSpan="2" Width="136"/>
+        <Label Grid.Row="2" Grid.Column="0" Content="First Name:" Margin="0,5,0,5" BorderBrush="Transparent" HorizontalAlignment="Right"  />
+        <Label Grid.Row="2" Grid.Column="2" Content="Last Name:" Margin="0,5,0,5" BorderBrush="Transparent" HorizontalAlignment="Right" />
+        <Label Grid.Row="2" Grid.Column="5" Content="Email:" Margin="25,5,0,5" BorderBrush="Transparent" HorizontalAlignment="Right"  />
+        <Label Grid.Row="2" Grid.Column="7" Content="Phone:" Margin="5,5,5,5" BorderBrush="Transparent" HorizontalAlignment="Right"   />
+        <Label Grid.Row="3" Grid.Column="8" Content="Active:" Margin="5,5,0,5" BorderBrush="Transparent" HorizontalAlignment="Left"  />
+        <Label Grid.Row="3" Grid.Column="6" Content="Lead Source:" Margin="5,5,0,5" BorderBrush="Transparent" HorizontalAlignment="Left"    />
+        <Label Grid.Row="3" Grid.Column="0" Content="Notes:" Margin="51,5,0,5" BorderBrush="Transparent" HorizontalAlignment="Left"   />
+        <Label Grid.Row="5" Grid.Column="4" Content="Main Address" Margin="0,5,0,5" BorderBrush="Transparent" HorizontalAlignment="Center"
+               FontWeight="Bold" FontFamily="Arial" Width="88"/>
+        <Separator Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="9" VerticalAlignment="Center" Margin="5,0,5,0" Height="1"  />
+        <Label Grid.Row="7" Grid.Column="0" Content="Address Type:" Margin="11,5,0,5" BorderBrush="Transparent" HorizontalAlignment="Left" Width="84"/>
+        <Label Grid.Row="8" Content="Address Line 1:" Margin="0,5,0,5" BorderBrush="Transparent" HorizontalAlignment="Center" Width="90"/>
+        <Label Grid.Row="9" Content="Address Line 2:" Margin="0,5,0,5" BorderBrush="Transparent" HorizontalAlignment="Center" Width="90"/>
+        <Label Grid.Row="10" Grid.Column="0" Content="City:" Margin="62,5,0,5" BorderBrush="Transparent" HorizontalAlignment="Left" Width="33"/>
+        <Label Grid.Row="10" Grid.Column="2" Content="State/Region:" Margin="0,5,0,5" BorderBrush="Transparent" HorizontalAlignment="Center" Width="81"/>
+        <Label Grid.Row="10" Grid.Column="5" Content="Zip Code:" Margin="0,5,0,5" BorderBrush="Transparent" HorizontalAlignment="Center" Width="61"/>
+        <Label Grid.Row="11" Grid.Column="0" Content="Country:" Margin="40,5,0,5" BorderBrush="Transparent" HorizontalAlignment="Left" Width="55"/>
+
+        <!--Controls-->
+        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding CurrentCustomer.FirstName}" Margin="5" Width="115" />
+        <TextBox Grid.Row="2" Grid.Column="3" Text="{Binding CurrentCustomer.LastName}" Margin="5" Width="120"  Grid.ColumnSpan="2"/>
+        <TextBox Grid.Row="2" Grid.Column="6" Text="{Binding CurrentCustomer.EmailAddress}" Margin="5" Grid.ColumnSpan="1" Width="180"/>
+        <TextBox Grid.Row="2" Grid.Column="8" Text="{Binding CurrentCustomer.PhoneNumber}" Margin="5" Width="100" HorizontalAlignment="Left"/>
+        <CheckBox Grid.Row="3" Grid.Column="8" IsChecked="{Binding CurrentCustomer.IsActive}" Margin="55,10,0,30" HorizontalAlignment="Left" Width="34" RenderTransformOrigin="1.146,0.616"/>
+        <TextBox Grid.Row="3" Grid.Column="7" Text="{Binding CurrentCustomer.LeadSource}" Margin="-55,-20,5,5" Width="100" Height="32"/>
+        <TextBox  Text="{Binding CurrentCustomer.Notes, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="5" Grid.Row="3" Grid.Column="1" 
+                     Height="60" TextWrapping="Wrap" Grid.ColumnSpan="5" Background="White" HorizontalScrollBarVisibility="Disabled" VerticalContentAlignment="Top" MaxWidth="400" />
+        <ComboBox Grid.Row="7" Grid.Column="1" Margin="5,0,5,0" Grid.ColumnSpan="3" VerticalAlignment="Center" ItemsSource="{Binding AddressTypesLookup}" 
+                        DisplayMemberPath="Name" SelectedValuePath="Id" SelectedValue="{Binding CurrentCustomer.CustomerAddress.AddressTypeId, UpdateSourceTrigger=PropertyChanged}" Height="28" IsEnabled="False"/>
+        <TextBox Grid.Row="8" Grid.Column="1" Text="{Binding CurrentCustomer.MainAddress.AddressLine1}" Margin="5" Grid.ColumnSpan="5" IsReadOnly="True" />
+        <TextBox Grid.Row="9" Grid.Column="1" Text="{Binding CurrentCustomer.MainAddress.AddressLine2}" Margin="5" Grid.ColumnSpan="5" IsReadOnly="True" />
+        <TextBox Grid.Row="10" Grid.Column="1" Text="{Binding CurrentCustomer.MainAddress.City}" Margin="5" IsReadOnly="True" />
+        <TextBox Grid.Row="10" Grid.Column="3" Text="{Binding CurrentCustomer.MainAddress.State}" Margin="5" Grid.ColumnSpan="2" IsReadOnly="True" />
+        <TextBox Grid.Row="10" Grid.Column="6" Text="{Binding CurrentCustomer.MainAddress.PostalCode}" Margin="5" Width="45" HorizontalAlignment="Left" IsReadOnly="True"/>
+        <TextBox Grid.Row="11" Grid.Column="1" Text="{Binding CurrentCustomer.MainAddress.Country}" Margin="5" IsReadOnly="True" />
+        <ListView Grid.Row="12" Grid.Column="0" Grid.ColumnSpan="9" Height="150" Margin="10"
+          ItemsSource="{Binding CurrentCustomer.Addresses}" 
+          SelectedItem="{Binding SelectedAddress}" x:Name="AddressListView" SizeChanged="AddressListView_SizeChanged">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Default" Width="60">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding IsDefault}" 
+                                  Command="{Binding DataContext.SetDefaultAddressCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                  CommandParameter="{Binding}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="Address Type" DisplayMemberBinding="{Binding AddressTypeName}" Width="100"/>
+                    <GridViewColumn Header="Street" DisplayMemberBinding="{Binding AddressLine1}" Width="{Binding ElementName=AddressListView, Path=ActualWidth, Converter={StaticResource MathConverter},ConverterParameter=-550}"/>
+                   <GridViewColumn Header="City" DisplayMemberBinding="{Binding City}" Width="100"/>
+                    <GridViewColumn Header="State" DisplayMemberBinding="{Binding State}" Width="100"/>
+                    <GridViewColumn Header="Zip" DisplayMemberBinding="{Binding PostalCode}" Width="100"/>
+                    <GridViewColumn Header="Country" DisplayMemberBinding="{Binding Country}" Width="100"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <StackPanel Grid.Row="12" Grid.Column="0" Grid.ColumnSpan="10" 
+            Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10">
+            <Button Content="Cancel" Margin="5" Width="100" Height="40" Command="{Binding CancelCommand}" />
+            <Button Content="Save" Margin="5" Width="100" Height="40" 
+            Command="{Binding SaveCustomerCommand}" 
+            CommandParameter="{Binding ElementName=Root}"/>
+        </StackPanel>
+
+    </Grid>
+</UserControl>
